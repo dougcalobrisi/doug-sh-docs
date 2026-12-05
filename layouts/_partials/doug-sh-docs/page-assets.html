@@ -1,0 +1,16 @@
+{{- /*
+  What a page's content needs once, after the content (single.html, list.html):
+  Mermaid's scripts if it has a diagram, KaTeX's stylesheet if it has math. The markup is
+  hugo-book v0.16.0's _partials/docs/shortcodes/{mermaid,katex}.html, which this component
+  empties (see there). Compare with those files when updating hugo-book.
+*/ -}}
+{{- $content := .Content -}}
+{{- if findRE `<pre[^>]*\bclass="?mermaid\b` $content 1 -}}
+  {{- $mermaid := resources.Get "mermaid.js" | resources.Minify | resources.Fingerprint -}}
+  {{- $config := resources.Get "mermaid.json" | resources.Minify -}}
+  <script defer src="{{ "mermaid.min.js" | relURL }}"></script>
+  <script defer src="{{ $mermaid.RelPermalink }}" {{ template "integrity" $mermaid }} data-config="{{ $config.Content }}"></script>
+{{- end -}}
+{{- if strings.Contains $content `class="katex` -}}
+  <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}" />
+{{- end -}}

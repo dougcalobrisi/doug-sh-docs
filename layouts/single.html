@@ -1,11 +1,13 @@
 {{/*
   Same article markup as hugo-book's baseof.html "main" block, plus the front-matter
   title as the page's H1 (the theme does not render it). Pages do not write their own
-  "# Title".
+  "# Title". After it, the scripts and styles its content needs
+  (_partials/doug-sh-docs/page-assets.html).
 */}}
 {{ define "main" }}
   <article class="markdown book-article">
     <h1 class="book-title">{{ partial "docs/title" . }}</h1>
     {{- .Content -}}
   </article>
+  {{- partial "doug-sh-docs/page-assets" . -}}
 {{ end }}

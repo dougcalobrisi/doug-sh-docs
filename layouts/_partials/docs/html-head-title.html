@@ -1,0 +1,21 @@
+{{- /*
+  The <title> of every page. hugo-book's version prints "page • site" on every
+  page, the home page included, so a home page whose title is the site name
+  came out as "erm • erm".
+
+  - The home page uses params.HomeTitle when the site sets it, a title written
+    for search results ("erm: Remove Ums and Uhs from Recordings, Locally").
+  - Any other page, and a home page without HomeTitle, is "page • site", or
+    just the site name when the page's title is the site name.
+
+  Compare with hugo-book's _partials/docs/html-head-title.html when updating
+  hugo-book.
+*/ -}}
+{{- $pageTitle := partial "docs/title" . -}}
+{{- if and .IsHome site.Params.HomeTitle -}}
+  {{- site.Params.HomeTitle -}}
+{{- else if and $pageTitle (ne $pageTitle site.Title) -}}
+  {{- $pageTitle }} • {{ site.Title -}}
+{{- else -}}
+  {{- site.Title -}}
+{{- end -}}

@@ -84,6 +84,6 @@ hidden links, so a link checker reports one that points nowhere.
 
 ## Releasing
 
-Tag a version (`git tag v0.2.0 && git push --tags`); sites move to it with `hugo mod get`.
+Tag a version (`git tag v0.3.0 && git push --tags`); sites move to it with `hugo mod get`.
 A change a site must react to (a renamed parameter, a removed file) is a new minor version
 while this is 0.x, with a note in the tag message.

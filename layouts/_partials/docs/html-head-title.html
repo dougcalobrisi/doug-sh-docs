@@ -12,8 +12,9 @@
   hugo-book.
 */ -}}
 {{- $pageTitle := partial "docs/title" . -}}
-{{- if and .IsHome site.Params.HomeTitle -}}
-  {{- site.Params.HomeTitle -}}
+{{- $homeTitle := strings.TrimSpace (string (site.Params.HomeTitle | default "")) -}}
+{{- if and .IsHome $homeTitle -}}
+  {{- $homeTitle -}}
 {{- else if and $pageTitle (ne $pageTitle site.Title) -}}
   {{- $pageTitle }} • {{ site.Title -}}
 {{- else -}}

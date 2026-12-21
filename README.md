@@ -11,6 +11,7 @@ what is not specific to one project, so another repository can use it as it is.
 | `layouts/single.html`, `layouts/list.html` | The theme's article markup plus the front-matter `title` as the page's H1, so a page does not start with its own `# Title`. After the article, `_partials/doug-sh-docs/page-assets.html`. |
 | `layouts/_partials/doug-sh-docs/page-assets.html`, `layouts/_partials/docs/shortcodes/mermaid.html`, `layouts/_partials/docs/shortcodes/katex.html` | Mermaid's scripts and KaTeX's stylesheet are added after the content of a page that has a diagram or math, and no longer from inside it. hugo-book adds them the first time a page renders one, and when that is the page summary (the meta description, whose HTML is stripped) the page never gets them: its diagrams show as source text. The two `docs/shortcodes` partials are empty for this. Compare `page-assets.html` with hugo-book's two partials when updating hugo-book. |
 | `layouts/_partials/docs/text/template.html` | Fixes hugo-book's edit-link cache key (upstream issue #836, fixed after v0.16.0), so each page's "Edit this page" link opens that page. Remove it once the pinned hugo-book has the fix. |
+| `layouts/_partials/docs/html-head-title.html` | The `<title>`. The home page uses `params.HomeTitle` when the site sets it; other pages are "page • site" as before, or just the site name when the two are the same, so a home page is no longer "erm • erm". Compare it with hugo-book's partial when updating hugo-book. |
 | `layouts/alias.html` | The redirect page of an `aliases:` entry keeps the `#anchor` of the old URL. |
 | `layouts/_partials/docs/inject/body.html` | A thin strip across the top of every page linking back to doug.sh (`params.ParentSite`). |
 | `layouts/_partials/docs/inject/head.html` | Moved anchors: a page lists ids it no longer has under `movedAnchors` in its front matter, each with its new place, and a link to one goes there. See below. |
@@ -50,6 +51,7 @@ It is a Hugo module. Hugo needs Go installed to fetch modules.
      BookEditLink = "https://github.com/OWNER/REPO/edit/main/docs/{{ .Path }}"
      BookPortableLinks = "error"
      BookToC = true
+     HomeTitle = "REPO: What It Does, in a Few Words"   # optional, the home page's <title>
    ```
 
    The order matters: this component comes before hugo-book, so its files win.
@@ -82,6 +84,6 @@ hidden links, so a link checker reports one that points nowhere.
 
 ## Releasing
 
-Tag a version (`git tag v0.2.0 && git push --tags`); sites move to it with `hugo mod get`.
+Tag a version (`git tag v0.3.0 && git push --tags`); sites move to it with `hugo mod get`.
 A change a site must react to (a renamed parameter, a removed file) is a new minor version
 while this is 0.x, with a note in the tag message.
